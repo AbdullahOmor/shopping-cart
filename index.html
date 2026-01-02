@@ -77,6 +77,33 @@
          </div>
       </div>
    </section>
+
+   <script>
+      const plusButton = document.getElementsByClassName("fa-plus");
+      const minusButton = document.getElementsByClassName("fa-minus");
+
+      //For Plus Button
+      for(let i=0;i<plusButton.length;i++){
+         plusButton[i].addEventListener('click',function(){
+            const spinner = this.parentElement.parentElement;
+            const input = spinner.getElementsByClassName("form-control")[0];
+
+            input.value = parseInt(input.value)+1;
+         })
+      }
+
+      //For Minus Button
+      for(let i=0;i<minusButton.length;i++){
+         minusButton[i].addEventListener('click',function(){
+            const spinner = this.parentElement.parentElement;
+            const input = spinner.getElementsByClassName("form-control")[0];
+
+            if(parseInt(input.value)>0){
+               input.value = parseInt(input.value)-1;
+            }
+         })
+      }
+   </script>
 </body>
 
 </html>
